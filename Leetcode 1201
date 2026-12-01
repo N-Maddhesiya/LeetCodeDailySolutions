@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int nthUglyNumber(int n, int a, int b, int c) {
+        long long ab = 1LL * a / gcd(a, b) * b;
+        long long bc = 1LL * b / gcd(b, c) * c;
+        long long ac = 1LL * a / gcd(a, c) * c;
+        __int128 abc = (__int128)(ab / gcd(ab, 1LL * c)) * c;
+        long long low = 1, high = 2e9;
+        while (low < high) {
+            long long mid = low + (high - low) / 2;
+            __int128 cnt = mid / a + mid / b + mid / c
+                         - (__int128)mid / ab
+                         - (__int128)mid / bc
+                         - (__int128)mid / ac
+                         + (__int128)mid / abc;
+            if (cnt >= n)
+                high = mid;
+            else
+                low = mid + 1;
+        }
+        return low;
+    }
+};
