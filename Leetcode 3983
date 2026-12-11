@@ -1,0 +1,20 @@
+class Solution {
+public:
+    bool canMakeSubsequence(string s, string t) {
+        int n = s.size();
+        if (n > t.size())
+            return false;
+        int no = 0;
+        int yes = -1;
+        for (char c : t) {
+            int prev = no;
+            if (no < n && s[no] == c)
+                no++;
+            if (yes != -1 && yes < n && s[yes] == c)
+                yes++;
+            if (prev < n && s[prev] != c) 
+                yes = max(yes, prev + 1);
+        }
+        return no == n || yes == n;
+    }
+};
