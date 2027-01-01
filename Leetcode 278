@@ -1,0 +1,18 @@
+// The API isBadVersion is defined for you.
+// bool isBadVersion(int version);
+
+class Solution {
+public:
+    int firstBadVersion(int n) {
+        int i = 1, m;
+        while (i <= n) {
+            m = i + (n-i)/2;
+            if(!(isBadVersion(m)))  i = m + 1;
+            else if (isBadVersion(m))
+                if(!(isBadVersion(m-1)))    
+                    break;
+            else    n = m - 1;
+        }
+        return m;
+    }
+};
